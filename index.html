@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>After You Report It: How a 311 Request Works in San Francisco</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#start">Skip to content</a>
+
+<header class="site-header">
+  <p class="site-name">After You Report It</p>
+  <p class="site-note">A student project about San Francisco 311. Not an official city website.</p>
+</header>
+
+<main>
+
+  <!-- ========== SCREEN 1: START ========== -->
+  <section id="start" class="screen" aria-labelledby="start-title">
+    <p class="screen-number">1 of 5</p>
+    <h1 id="start-title">You reported a broken bench. Now what?</h1>
+
+    <p>You're walking down your block in San Francisco and see a public bench with a broken seat. You report it to 311. A few days later, you wonder: did anyone see it? Who is supposed to fix it? Is it fixed yet?</p>
+
+    <p>This guide follows one example report, a broken sidewalk bench, from the moment you send it to the moment it's marked "Closed." You'll learn:</p>
+
+    <ul>
+      <li>who handles your report</li>
+      <li>what happens after you send it</li>
+      <li>what "Closed" means (it's not always what you think)</li>
+      <li>how to check on your report yourself</li>
+    </ul>
+
+    <p class="callout"><strong>Emergency?</strong> This guide is only about non-emergency problems. If someone is in danger, call 911.</p>
+
+    <a class="next-link" href="#who">Start: Who's involved →</a>
+    <a class="next-link next-link-outline" href="report.html">Or try a practice report →</a>
+  </section>
+
+  <!-- ========== SCREEN 2: WHO'S INVOLVED ========== -->
+  <section id="who" class="screen" aria-labelledby="who-title">
+    <p class="screen-number">2 of 5</p>
+    <h2 id="who-title">Who's involved</h2>
+
+    <p>Three groups play a part in every report. Each one has a different job.</p>
+
+    <ol class="actor-list">
+      <li class="actor">
+        <h3>You</h3>
+        <p class="role-tag">Job: notice the problem and report it.</p>
+        <p>You notice the problem and report it. You can use the SF311 app, the website, or call 311. 311 is open 24 hours a day, 7 days a week.</p>
+      </li>
+      <li class="actor">
+        <h3>311</h3>
+        <p class="role-tag">Job: takes reports. Does <strong>not</strong> fix things.</p>
+        <p>311 is San Francisco's help center for non-emergency problems. It <strong>takes</strong> your report, <strong>gives</strong> you a tracking number, and <strong>sends</strong> your report to the right city department. 311 does not fix the bench itself.</p>
+      </li>
+      <li class="actor">
+        <h3>A city department</h3>
+        <p class="role-tag role-fix">Job: inspects and fixes the problem.</p>
+        <p>This is the team that actually inspects and repairs things. It could be Public Works, SFMTA, Rec and Park, or another department, depending on what's broken and where it is.</p>
+      </li>
+    </ol>
+
+    <p class="source-note">Source: sf.gov, "<a href="https://www.sf.gov/departments--311-customer-service-center">311 Customer Service Center</a>" and "<a href="https://www.sf.gov/sf311-mobile-app-frequently-asked-questions">SF311 Mobile App FAQ</a>." Checked December 2026.</p>
+
+    <a class="next-link" href="#follow">Next: Follow a bench report →</a>
+  </section>
+
+  <!-- ========== SCREEN 3: FOLLOW A REPORT (teaching interaction) ========== -->
+  <section id="follow" class="screen" aria-labelledby="follow-title">
+    <p class="screen-number">3 of 5</p>
+    <h2 id="follow-title">Follow a bench report</h2>
+
+    <p class="example-tag">Made-up example</p>
+    <p>You spot a broken bench on your block and report it. Go through the steps to see what usually happens. Real reports don't always follow these exact steps. Some get sent to a different department or handled another way.</p>
+
+    <!-- Without JavaScript, all 5 steps show as a normal list.
+         With JavaScript, script.js shows one step at a time with Back/Next buttons. -->
+    <div id="tracker" class="tracker">
+      <p id="trackerProgress" class="tracker-progress" aria-live="polite" hidden></p>
+
+      <ol id="steps" class="steps">
+        <li class="step">
+          <h3>Step 1: You report it</h3>
+          <p>You send a photo and the location of the bench through the SF311 app, the website, or by calling 311. The more exact your location is, the easier the bench is to find.</p>
+        </li>
+        <li class="step">
+          <h3>Step 2: You get a tracking number</h3>
+          <p>311 gives you a number for your report. The city calls this a <strong>service request number</strong>. Save it. You'll use it to check on your report later.</p>
+        </li>
+        <li class="step">
+          <h3>Step 3: 311 sends it to a department</h3>
+          <p>311 doesn't fix things itself. It sends your report to the city department in charge of that kind of problem. The questions you answered when you reported help it go to the right place.</p>
+        </li>
+        <li class="step">
+          <h3>Step 4: Someone checks it</h3>
+          <p>The department sends someone to look at the bench. For sidewalk benches, the city's typical time for this inspection is <strong>5 business days</strong>, but it can take longer.</p>
+          <p class="callout"><strong>5 days is for checking the bench, not fixing it.</strong> The repair can come later.</p>
+        </li>
+        <li class="step">
+          <h3>Step 5: Your report is closed</h3>
+          <p>The department marks your report <strong>"Closed."</strong> This can mean the bench was fixed. It can also mean the repair was added to the department's work list and hasn't happened yet.</p>
+        </li>
+      </ol>
+
+      <div id="trackerButtons" class="tracker-buttons" hidden>
+        <button type="button" id="backButton" class="button button-outline">← Back</button>
+        <button type="button" id="nextButton" class="button">Next →</button>
+      </div>
+    </div>
+
+    <p class="source-note">Source: sf.gov, "<a href="https://www.sf.gov/report-damaged-public-property">Report damaged public property</a>" and "<a href="https://www.sf.gov/sf311-mobile-app-frequently-asked-questions">SF311 Mobile App FAQ</a>." Times are the city's typical goals, not promises. Checked December 2026.</p>
+
+    <a class="next-link" href="#closed">Next: What does "Closed" really mean? →</a>
+  </section>
+
+  <!-- ========== SCREEN 4: "CLOSED" LIMIT ========== -->
+  <section id="closed" class="screen" aria-labelledby="closed-title">
+    <p class="screen-number">4 of 5</p>
+    <h2 id="closed-title">"Closed" doesn't always mean fixed</h2>
+
+    <p>This is the part that confuses people the most. You check your report, it says "Closed," and the bench is still broken. Did the city ignore you?</p>
+
+    <p>Not always. According to the city, some departments close a request once they add the job to their work list. The repair may still be waiting its turn.</p>
+
+    <div class="compare">
+      <div class="compare-box">
+        <h3>What people think "Closed" means</h3>
+        <p>The problem is fixed.</p>
+      </div>
+      <div class="compare-box">
+        <h3>What it can actually mean</h3>
+        <p>The problem is fixed, <strong>or</strong> the department has the job on its list and will get to it later.</p>
+      </div>
+    </div>
+
+    <h3>If your report is closed but the bench is still broken</h3>
+    <ol>
+      <li>Look up your report and read the closing notes. They often say what happened.</li>
+      <li>If the notes don't explain it, call 311 and give them your tracking number.</li>
+    </ol>
+
+    <p><strong>It can take a while.</strong> In 2024, ABC7 News reported that some San Francisco residents waited more than a year for street and sidewalk problems to be fixed, even after filing several reports.</p>
+
+    <p class="source-note">Source: sf.gov, "<a href="https://www.sf.gov/sf311-mobile-app-frequently-asked-questions">SF311 Mobile App FAQ</a>"; <a href="https://abc7news.com/post/san-francisco-chinatown-hole-city-services-backlog-public-works-broken-sidewalk/14376263/">ABC7 News, February 1, 2024</a>. Checked December 2026.</p>
+
+    <a class="next-link" href="#check">Next: Check your report →</a>
+  </section>
+
+  <!-- ========== SCREEN 5: CHECK + SOURCES ========== -->
+  <section id="check" class="screen" aria-labelledby="check-title">
+    <p class="screen-number">5 of 5</p>
+    <h2 id="check-title">Check your report</h2>
+
+    <p>You can check on your report anytime with your tracking number.</p>
+
+    <a class="official-button" href="https://www.sf.gov/departments--311-customer-service-center">Track your report on sf.gov ↗</a>
+    <p class="small-note">Opens the official city 311 page. Choose "Track your 311 cases" and enter your tracking number.</p>
+
+    <p>Other ways to check:</p>
+
+    <ul>
+      <li><strong>In the SF311 app:</strong> see your past reports, their status, and updates from the city.</li>
+      <li><strong>Online:</strong> go to <a href="https://www.sf.gov/departments--311-customer-service-center">sf.gov/311</a> and choose "Track your 311 cases."</li>
+      <li><strong>By phone:</strong> call 311. From outside San Francisco, call <a href="tel:4157012311">415-701-2311</a>.</li>
+    </ul>
+
+    <p>Lost your number? If you gave your name, email, or phone number when you reported, 311 staff may be able to find your report for you.</p>
+
+    <h2 id="sources-title">Sources</h2>
+    <p>Every fact in this guide comes from these sources. City pages describe the city's stated process. They don't show how well it works in practice.</p>
+    <ol class="sources">
+      <li>City and County of San Francisco. "<a href="https://www.sf.gov/departments--311-customer-service-center">311 Customer Service Center</a>." sf.gov.</li>
+      <li>City and County of San Francisco. "<a href="https://www.sf.gov/report-damaged-public-property">Report damaged public property</a>." sf.gov.</li>
+      <li>City and County of San Francisco. "<a href="https://www.sf.gov/sf311-mobile-app-frequently-asked-questions">SF311 Mobile App Frequently Asked Questions</a>." sf.gov.</li>
+      <li>City and County of San Francisco. "<a href="https://www.sf.gov/sf311-mobile-app">SF311 mobile app</a>." sf.gov.</li>
+      <li>Sierra, Stephanie. "<a href="https://abc7news.com/post/san-francisco-chinatown-hole-city-services-backlog-public-works-broken-sidewalk/14376263/">Struggling to get street hazards fixed? Here's what we know about the city-wide backlog</a>." ABC7 News, February 1, 2024.</li>
+    </ol>
+    <p class="source-note">All sources checked December 5, 2026. This is a student project for a class and is not affiliated with the City and County of San Francisco. The bench report is a made-up example.</p>
+
+    <a class="next-link" href="report.html">Try a practice report →</a>
+    <a class="next-link next-link-outline" href="#start">Back to the start ↑</a>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

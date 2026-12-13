@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Try a practice report – After You Report It</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <p class="site-name"><a href="index.html">After You Report It</a></p>
+  <p class="site-note">A student project about San Francisco 311. Not an official city website.</p>
+</header>
+
+<main id="main">
+
+  <!-- Stays at the top of every step -->
+  <p class="demo-banner"><strong>Practice only.</strong> Nothing here is sent to the city. To report a real problem, use <a href="https://www.sf.gov/departments--311-customer-service-center">SF311</a>.</p>
+
+  <noscript>
+    <section class="screen">
+      <h1>This practice needs JavaScript</h1>
+      <p>Turn on JavaScript to try the practice report. You can still read <a href="index.html">how a 311 report works</a>.</p>
+    </section>
+  </noscript>
+
+  <!-- ========== VIEW 1: YOUR PRACTICE REPORTS ========== -->
+  <section id="view-list" class="screen view" aria-labelledby="list-title" hidden>
+    <h1 id="list-title" tabindex="-1">Your practice report</h1>
+
+    <!-- Empty state -->
+    <div id="emptyState">
+      <p>You haven't made a practice report yet.</p>
+      <p>Try reporting a broken bench, then follow it to see what each update really means, including "Closed."</p>
+      <button type="button" id="startButton" class="next-link">Start a practice report →</button>
+    </div>
+
+    <!-- After a report is made -->
+    <div id="reportCard" class="report-card" hidden>
+      <p class="example-tag">Practice report</p>
+      <h2 class="card-title"><span id="cardNumber"></span></h2>
+      <p><strong>Where:</strong> <span id="cardLocation"></span></p>
+      <p><strong>Status:</strong> <span id="cardStatus"></span></p>
+      <button type="button" id="openButton" class="next-link">Follow this report →</button>
+      <button type="button" id="deleteButton" class="next-link next-link-outline">Delete and start over</button>
+    </div>
+
+    <p class="source-note">Want the full explanation first? <a href="index.html">Read how a 311 report works</a>.</p>
+  </section>
+
+  <!-- ========== VIEW 2: THE FORM ========== -->
+  <section id="view-form" class="screen view" aria-labelledby="form-title" hidden>
+    <h1 id="form-title" tabindex="-1">Report a broken bench</h1>
+    <p>This works like the real SF311 form, but shorter. Fields marked <strong>(required)</strong> need an answer.</p>
+
+    <!-- Error summary: filled in by report.js when something is missing -->
+    <div id="errorSummary" class="error-summary" tabindex="-1" hidden>
+      <h2 id="errorTitle"></h2>
+      <ul id="errorList"></ul>
+    </div>
+
+    <form id="reportForm" novalidate>
+
+      <fieldset id="problem-group" aria-describedby="problem-error">
+        <legend>What's wrong with the bench? (required)</legend>
+        <p id="problem-error" class="error-text" hidden></p>
+        <label class="choice"><input type="radio" name="problem" id="problem-seat" value="The seat or back is broken"> The seat or back is broken</label>
+        <label class="choice"><input type="radio" name="problem" value="It's loose or tipped over"> It's loose or tipped over</label>
+        <label class="choice"><input type="radio" name="problem" value="It has graffiti on it"> It has graffiti on it</label>
+        <label class="choice"><input type="radio" name="problem" value="other"> Something else</label>
+      </fieldset>
+
+      <div class="field">
+        <label class="field-label" for="location">Where is the bench? (required)</label>
+        <p id="location-hint" class="hint">Cross streets or a nearby address, like "Valencia St and 18th St."</p>
+        <p id="location-error" class="error-text" hidden></p>
+        <input type="text" id="location" name="location" autocomplete="off" aria-describedby="location-hint location-error">
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="details">Anything else the crew should know? <span id="details-label-note">(optional)</span></label>
+        <p id="details-hint" class="hint">For example: "The left side of the seat is cracked." Don't include your name or phone number.</p>
+        <p id="details-error" class="error-text" hidden></p>
+        <textarea id="details" name="details" maxlength="300" aria-describedby="details-hint details-error"></textarea>
+      </div>
+
+      <div class="button-row">
+        <button type="button" id="cancelButton" class="button button-outline">Cancel</button>
+        <button type="submit" class="button">Submit practice report</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ========== VIEW 3: SUCCESS ========== -->
+  <section id="view-success" class="screen view" aria-labelledby="success-title" hidden>
+    <h1 id="success-title" tabindex="-1">Practice report saved</h1>
+    <p class="example-tag">Practice number</p>
+    <p class="practice-number" id="successNumber"></p>
+
+    <p class="callout"><strong>Nothing was sent.</strong> This practice report is only saved in this browser. The city doesn't know about it.</p>
+
+    <p>On the real SF311, this is when you'd get a <strong>service request number</strong>. Save it. It's how you check on your report later.</p>
+
+    <button type="button" id="followButton" class="next-link">Follow your report →</button>
+  </section>
+
+  <!-- ========== VIEW 4: FOLLOW IT ========== -->
+  <section id="view-follow" class="screen view" aria-labelledby="follow-title" hidden>
+    <h1 id="follow-title" tabindex="-1">Follow your report</h1>
+    <p><span class="example-tag">Practice</span> <span id="followNumber"></span></p>
+
+    <h2 class="small-heading">Updates so far</h2>
+    <ol id="timeline" class="timeline"></ol>
+
+    <div class="status-card">
+      <p id="updateMessage" class="tracker-progress" aria-live="polite"></p>
+      <h3>What this means</h3>
+      <p id="statusMeans"></p>
+      <h3>What it doesn't mean</h3>
+      <p id="statusNot"></p>
+      <h3>What you can do</h3>
+      <p id="statusYouCan"></p>
+    </div>
+
+    <button type="button" id="nextUpdateButton" class="next-link">Show the next update →</button>
+    <p id="nextUpdateNote" class="small-note">In real life, updates can take days or weeks. Here you skip ahead.</p>
+
+    <!-- Only shows once the report is "Closed" -->
+    <div id="closedQuestion" hidden>
+      <h2>You walk past the bench. Is it fixed?</h2>
+      <div class="button-row">
+        <button type="button" id="fixedButton" class="button button-outline">Yes, it's fixed</button>
+        <button type="button" id="brokenButton" class="button button-outline">No, still broken</button>
+      </div>
+    </div>
+
+    <div id="outcomeFixed" class="outcome" hidden>
+      <h2 tabindex="-1">Good, that's the best case</h2>
+      <p>The report was closed and the bench was repaired. You don't need to do anything else.</p>
+    </div>
+
+    <div id="outcomeBroken" class="outcome" hidden>
+      <h2 tabindex="-1">Closed, but still broken</h2>
+      <p>This doesn't always mean you were ignored. The repair might be on the department's work list.</p>
+      <ol>
+        <li>Look up your report and read the closing notes. They often say what happened.</li>
+        <li>If the notes don't explain it, call 311 and give them your tracking number.</li>
+      </ol>
+      <a class="official-button" href="https://www.sf.gov/departments--311-customer-service-center">Track a real report on sf.gov ↗</a>
+      <p class="small-note">Opens the official city 311 page.</p>
+    </div>
+
+    <p class="source-note">Source: sf.gov, "<a href="https://www.sf.gov/report-damaged-public-property">Report damaged public property</a>" and "<a href="https://www.sf.gov/sf311-mobile-app-frequently-asked-questions">SF311 Mobile App FAQ</a>." Status names are simplified and may not match the real app's wording. Checked December 2026.</p>
+
+    <button type="button" id="backToListButton" class="next-link next-link-outline">← Back to your practice report</button>
+  </section>
+
+</main>
+
+<script src="statuses.js"></script>
+<script src="report.js"></script>
+</body>
+</html>
